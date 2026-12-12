@@ -95,7 +95,9 @@ acceptance criteria are fixed.
       changed. Make sure the file is listed in `$(git rev-parse --git-path info/exclude)`.
    3. Launch `factory:reviewer` (`reviewer` as a project file) with the doc path, the diff
       file's absolute path, your check commands and results, and all findings still open from
-      earlier rounds. Not your reasoning. Then delete the diff file.
+      earlier rounds. Not your reasoning. Run it in the foreground and wait for its report.
+      Delete the diff file only after the report arrives, never while the reviewer may still be
+      reading it.
    4. Nothing blocking: done. **No more code, test, or workflow changes after this.**
       Otherwise fix what you agree with, rerun checks, commit, next round. Still blocking after
       round 3: report `Blocked`.
