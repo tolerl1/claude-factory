@@ -54,7 +54,9 @@ marked `in review` is already merged (mark it `done` in the next branch). Look f
 work in open PRs (`gh pr list --state open`, ignoring bots) and local branches whose PR isn't
 merged (`gh pr list --head <branch> --state all`). One: continue it. Several, or a PR closed
 without merging: ask. None: offer the next unchecked feature in `docs/PLAN.md`, or ask what to
-build. A repo with no code yet needs `/factory:new-project` (`/new-project`) instead.
+build. If every feature in `docs/PLAN.md` is ticked and a doc is still `in review`, there's no
+next branch to mark it `done`: offer a docs-only PR that marks every such doc `done`, with no
+other changes. A repo with no code yet needs `/factory:new-project` (`/new-project`) instead.
 
 ## Phase 1: Understand
 
