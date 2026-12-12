@@ -1,0 +1,13 @@
+{
+  "name": "claude-factory",
+  "owner": {
+    "name": "tolerl1"
+  },
+  "plugins": [
+    {
+      "name": "factory",
+      "source": "./",
+      "description": "Shape a feature, approve once, get a reviewed, CI-green PR."
+    }
+  ]
+}
