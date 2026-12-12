@@ -177,13 +177,15 @@ Status: building | in review | done
   changed. Never quietly contradict yourself.
 - **Only claim what you checked.** "Tests pass" only if you ran them this session.
 - **Plain words, short sentences,** exact file names, no filler.
-- **Questions:** numbered, all at once, exactly one recommendation each:
+- **Questions:** ask them all at once, each with exactly one recommendation.
+  - If the `AskUserQuestion` tool is available, use it: put the recommended option first with
+    "(Recommended)" in its label, and the consequence in each option's description. It takes up
+    to 4 questions per call; use a second call for more.
+  - Otherwise, write them as plain Markdown, **never inside a code block**:
 
-  ```
-  1. <Question in one sentence>
-     A) <option> — <consequence>   ← I recommend this, because <reason>
-     B) <option> — <consequence>
-  ```
+    **1. Question in one sentence?**
+    - **A. Option** (recommended): consequence, and why you recommend it.
+    - **B. Option:** consequence.
 
 ### Final report
 

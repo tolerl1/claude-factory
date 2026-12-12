@@ -38,8 +38,8 @@ Read, don't change anything. Find out:
 
 ## Phase 2 — Ask (one message)
 
-Summarize what you found in a few lines, then ask in the numbered question format from
-`factory:feature`, skipping anything the repo already answers:
+Summarize what you found in a few lines, then ask using the question rules in
+`factory:feature` ("How to talk to the user"), skipping anything the repo already answers:
 
 1. **Approved packages:** "I'll pre-approve the current direct dependencies listed below. Any
    to leave off, or others to add?"
