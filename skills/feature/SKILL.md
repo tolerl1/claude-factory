@@ -54,7 +54,9 @@ marked `in review` is already merged (mark it `done` in the next branch). Look f
 work in open PRs (`gh pr list --state open`, ignoring bots) and local branches whose PR isn't
 merged (`gh pr list --head <branch> --state all`). One: continue it. Several, or a PR closed
 without merging: ask. None: offer the next unchecked feature in `docs/PLAN.md`, or ask what to
-build. A repo with no code yet needs `/factory:new-project` (`/new-project`) instead.
+build. If every feature in `docs/PLAN.md` is ticked and a doc is still `in review`, there's no
+next branch to mark it `done`: offer a docs-only PR that marks every such doc `done`, with no
+other changes. A repo with no code yet needs `/factory:new-project` (`/new-project`) instead.
 
 ## Phase 1: Understand
 
@@ -93,7 +95,9 @@ acceptance criteria are fixed.
       changed. Make sure the file is listed in `$(git rev-parse --git-path info/exclude)`.
    3. Launch `factory:reviewer` (`reviewer` as a project file) with the doc path, the diff
       file's absolute path, your check commands and results, and all findings still open from
-      earlier rounds. Not your reasoning. Then delete the diff file.
+      earlier rounds. Not your reasoning. Run it in the foreground and wait for its report.
+      Delete the diff file only after the report arrives, never while the reviewer may still be
+      reading it.
    4. Nothing blocking: done. **No more code, test, or workflow changes after this.**
       Otherwise fix what you agree with, rerun checks, commit, next round. Still blocking after
       round 3: report `Blocked`.
