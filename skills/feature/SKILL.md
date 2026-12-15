@@ -63,9 +63,8 @@ other changes. A repo with no code yet needs `/factory:new-project` (`/new-proje
 Read the code, plan, `TASKS.md`, and `DECISIONS.md` for what this touches. Check outside APIs and
 libraries against current docs, not memory.
 
-**Fill in missing sections.** If `AGENTS.md` has no **Owner**, **Project rules**, or **Watch
-for** section, add the missing ones on this feature's branch: ask the user one question for
-Owner (which parts of the project they know well and which less), start Watch for from the
+**Fill in missing sections.** If `AGENTS.md` has no **Project rules** or **Watch for** section,
+add the missing ones on this feature's branch without asking: start Watch for from the
 checklists below made specific to this repo, and leave Project rules empty until the user sets
 one.
 
@@ -234,9 +233,12 @@ Status: building | in review | done
   changed. Never quietly contradict yourself.
 - **Only claim what you checked.** "Tests pass" only if you ran them this session.
 - **Plain words, short sentences,** exact file names, no filler.
-- **Write for the owner, not an expert.** Read the **Owner** section of `AGENTS.md`. In areas the
-  user is less familiar with, explain each technical term in a few plain words the first time,
-  and say what a choice changes for them in practice (what they'll see, what breaks later).
+- **Write for the owner, not an expert.** What the user knows well and less well is personal, so
+  it lives in their own instructions (`~/.claude/CLAUDE.md`), never in a repo. Never ask about it
+  and never write it into a repo. If you have nothing on it, assume they aren't an expert in the
+  feature's area. Where they know less, explain each technical term in a few plain words the
+  first time, and say what a choice changes for them in practice (what they'll see, what breaks
+  later).
 - **Questions:** ask them all at once, each with exactly one recommendation. Give the
   recommendation's reason and its evidence (what you found and where), so the user can accept it
   without having to judge the details themselves.
