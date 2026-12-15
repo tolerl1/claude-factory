@@ -61,21 +61,69 @@ other changes. A repo with no code yet needs `/factory:new-project` (`/new-proje
 ## Phase 1: Understand
 
 Read the code, plan, `TASKS.md`, and `DECISIONS.md` for what this touches. Check outside APIs and
-libraries against current docs, not memory. Then send one message:
+libraries against current docs, not memory.
+
+**Fill in missing sections.** If `AGENTS.md` has no **Owner**, **Project rules**, or **Watch
+for** section, add the missing ones on this feature's branch: ask the user one question for
+Owner (which parts of the project they know well and which less), start Watch for from the
+checklists below made specific to this repo, and leave Project rules empty until the user sets
+one.
+
+**Load the checklists that fit.** Read the repo's **Watch for** list in `AGENTS.md`, and each
+file in this skill's `references/` folder that matches what the feature touches: `web-ui.md`
+(anything in a browser), `backend.md` (APIs, jobs, services), `apple.md` (Swift apps and
+packages), `data.md` (imports, reports, scripts). Read none that don't apply. Use them while
+shaping the feature and writing acceptance criteria, and pass their absolute paths to both
+reviewers.
+
+**Ground every claim in evidence.** When the feature follows existing code or a reference (another
+app, a design, an API), look at how it's *used*, not only how it's defined: search the call sites,
+screens, config, and overrides. A default often isn't what actually runs (a base button style
+every screen replaces, a retry setting every caller overrides, a game rule a variant changes).
+Before you say "the reference does X" or "X is never used", search for it. When a recommendation
+rests on something you found, name it: the file and what it shows.
+
+Then send one message:
 
 - **What I think you want:** 2–3 sentences, including the goal.
 - **Feasibility:** blockers, plainly (API limits, access, cost, conflicts with earlier decisions).
 - **Pushback, if earned:** a simpler or sturdier way, or parts not worth it. If their approach
   is right, say so.
-- **Questions:** at most 5, only ones that change what you'd build.
+- **Questions:** at most 5, only ones on the "Stop and ask" list or that turn on the user's own
+  preference. If you'd recommend an option and it's easy to change later, decide it and list it
+  under "Decisions I made" instead of asking.
+
+**Check each answer before using it.** If an answer doesn't clearly pick an option (only a note,
+two options that conflict, or text that doesn't address the question), confirm your reading in
+one line before going on. Never guess.
+
+**Standing rules.** When the user says something applies beyond this feature ("for every
+feature", "always", a correction to how you've been working), add it to `AGENTS.md` under
+**Project rules** on this feature's branch, worded to obey the repo's other rules (for
+example, without naming a private source). Memory or `DECISIONS.md` alone isn't enough: the next
+session must see it.
 
 Repeat until nothing is open.
 
 ## Phase 2: Feature doc
 
-Draft the doc from the template **in chat only**; write nothing to disk yet. Keep it readable in
-two minutes. Over roughly 1,000 changed lines, propose a split. Ask for "go". After "go", the
-acceptance criteria are fixed.
+Draft the doc from the template. Keep it readable in two minutes. Over roughly 1,000 changed
+lines, propose a split.
+
+**Plan review, before the user sees it** (up to 2 rounds):
+1. Write the draft to `.factory-plan.md` at the repo root, and make sure the file is listed in
+   `$(git rev-parse --git-path info/exclude)`. Nothing else goes to disk yet.
+2. Launch `factory:plan-reviewer` (`plan-reviewer` as a project file) with the draft's absolute
+   path, the user's answers from Phase 1 in their own words, and the paths of `docs/PLAN.md`,
+   `AGENTS.md`, `DECISIONS.md`, the checklists you loaded, and any reference you were allowed to
+   read. Not your reasoning.
+   Run it in the foreground and wait for its report.
+3. Fix the findings you agree with. A finding that needs the user's call becomes a question. A
+   finding you disagree with goes under "Plan review" in the message, with both sides.
+4. Delete `.factory-plan.md` only after the last report arrives.
+
+Then show the doc **in chat**, with one line on what the plan review changed (or "nothing"), and
+ask for "go". After "go", the acceptance criteria are fixed.
 
 ## Phase 3: Build and review
 
@@ -94,13 +142,18 @@ acceptance criteria are fixed.
       Exclude lockfiles (`-- . ':!*.lock' ':!*-lock.*' ':!Package.resolved'`) and note which
       changed. Make sure the file is listed in `$(git rev-parse --git-path info/exclude)`.
    3. Launch `factory:reviewer` (`reviewer` as a project file) with the doc path, the diff
-      file's absolute path, your check commands and results, and all findings still open from
-      earlier rounds. Not your reasoning. Run it in the foreground and wait for its report.
+      file's absolute path, the checklists you loaded, your check commands and results, and all
+      findings still open from earlier rounds. Not your reasoning. Run it in the foreground and
+      wait for its report.
       Delete the diff file only after the report arrives, never while the reviewer may still be
       reading it.
    4. Nothing blocking: done. **No more code, test, or workflow changes after this.**
       Otherwise fix what you agree with, rerun checks, commit, next round. Still blocking after
       round 3: report `Blocked`.
+
+   **Learn as you go:** when a review or a test turns up a pitfall specific to this project
+   that the checklists missed, add one line for it to the **Watch for** list in `AGENTS.md`
+   on this branch.
 
    **Disputed findings:** don't fix or loop on a blocking finding you disagree with. Keep it
    open, put both sides in the PR and under "Needs you", and let the user decide.
@@ -181,7 +234,12 @@ Status: building | in review | done
   changed. Never quietly contradict yourself.
 - **Only claim what you checked.** "Tests pass" only if you ran them this session.
 - **Plain words, short sentences,** exact file names, no filler.
-- **Questions:** ask them all at once, each with exactly one recommendation.
+- **Write for the owner, not an expert.** Read the **Owner** section of `AGENTS.md`. In areas the
+  user is less familiar with, explain each technical term in a few plain words the first time,
+  and say what a choice changes for them in practice (what they'll see, what breaks later).
+- **Questions:** ask them all at once, each with exactly one recommendation. Give the
+  recommendation's reason and its evidence (what you found and where), so the user can accept it
+  without having to judge the details themselves.
   - If the `AskUserQuestion` tool is available, use it: put the recommended option first with
     "(Recommended)" in its label, and the consequence in each option's description. It takes up
     to 4 questions per call; use a second call for more.

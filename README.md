@@ -13,6 +13,11 @@ A small Claude Code plugin for personal projects.
   PR with `AGENTS.md`, `CLAUDE.md`, `TASKS.md` and `DECISIONS.md`.
 - `factory:reviewer`: the subagent `/factory:feature` uses. Sonnet, truly read-only (no Bash or edit
   tools); reviews a diff file the builder hands it, cold, for up to 3 rounds.
+- `factory:plan-reviewer`: the same kind of subagent for the draft feature doc. It reviews the
+  plan cold, for up to 2 rounds, before you're asked for "go".
+- **Checklists:** `skills/feature/references/` holds short checklists for web UI, backend,
+  Apple apps, and data work. `/factory:feature` loads only the ones a feature touches, plus the
+  repo's own **Watch for** list in `AGENTS.md`, and both reviewers check against them.
 
 ## Install
 
@@ -28,8 +33,9 @@ sessions signed in to the same account sync it too.
 ```
 
 **Fallback for cloud sessions:** commit the files into a project's `.claude/` folder
-(`skills/feature/`, `skills/new-project/`, `skills/setup-repo/`, `agents/reviewer.md`). As
-project files, the commands drop the `factory:` prefix (`/feature`) and the agent is `reviewer`.
+(`skills/feature/` with its `references/` folder, `skills/new-project/`, `skills/setup-repo/`, `agents/reviewer.md`,
+`agents/plan-reviewer.md`). As project files, the commands drop the `factory:` prefix
+(`/feature`) and the agents are `reviewer` and `plan-reviewer`.
 
 ## Updating
 

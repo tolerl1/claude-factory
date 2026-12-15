@@ -1,6 +1,6 @@
 {
   "name": "factory",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Lightweight feature loop: shape the feature, one approval, then build, review and fix until the PR is ready.",
   "license": "MIT"
 }
