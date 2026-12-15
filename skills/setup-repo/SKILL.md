@@ -57,6 +57,12 @@ Summarize what you found in a few lines, then ask using the question rules in
    separate, the rules point to it.
 7. **AI attribution:** "Turn off Co-Authored-By trailers and session links in commits and PRs?"
    (Recommend yes.)
+8. **Owner's familiarity:** "Which parts of this project do you know well, and which less (for
+   example backend yes, iOS or front-end design no)?" Agents use this to explain unfamiliar
+   terms and to back recommendations with evidence you can accept without judging the details.
+9. **Standing rules:** anything every feature must follow that isn't covered above (for
+   example, "never log request bodies", "examples stay domain-neutral", "the engine must stay
+   UI-free").
 
 Wait for answers. Anything they don't answer, leave out rather than guess.
 
@@ -110,6 +116,21 @@ Never drop a rule because it seems unimportant.
 # <Project>: notes for coding agents
 
 <One sentence: what this project is and who uses it.>
+
+## Owner
+
+- Familiar with: <areas>. Less familiar with: <areas>. In those, explain terms plainly and back
+  each recommendation with what you found.
+
+## Project rules
+
+- <Standing rules every feature follows. Features add to this list when the user sets a new one.>
+
+## Watch for
+
+- <5–10 pitfalls specific to this project, one line each, drawn from its stack and what it
+  does. Start from the matching files in factory:feature's `references/` folder, then make them
+  concrete for this repo. Features add a line when they find a new one.>
 
 ## Before you write code
 

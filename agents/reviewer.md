@@ -12,8 +12,9 @@ ran.
 
 ## Inputs
 The feature doc path, the diff file path (the whole branch on a first review, or only the
-changes since the last review), the check results, and any findings still open from earlier
-rounds. Lockfiles are left out of the diff; you're told which changed.
+changes since the last review), the checklists that apply (the repo's Watch for list and the
+plugin's reference files), the check results, and any findings still open from earlier rounds.
+Lockfiles are left out of the diff; you're told which changed.
 
 ## How to review
 1. Read the feature doc, then the diff. Open surrounding code only where you need context. On a
@@ -28,8 +29,11 @@ rounds. Lockfiles are left out of the diff; you're told which changed.
    - Test gaming: no real assertion, coverage-only tests, mocking the code under test,
      no-cover comments, lowered thresholds, loosened assertions, an acceptance criterion with no
      test that would fail if it broke.
-   - Repo rule violations, such as unapproved packages.
-   - UI, if changed: phone-width layout, contrast, missing loading or error states.
+   - Repo rule violations, such as unapproved packages or a broken Project rule.
+   - Exposure: anything in committed files (code, tests, docs, commit messages) that reveals
+     private or source-identifying details the repo's rules keep out, including indirectly,
+     such as a list of banned words that hints at the source.
+   - Anything on the checklists you were given that the diff gets wrong or skips.
    - A failing or skipped check in the results.
 
 ## Output
@@ -45,6 +49,7 @@ Verdict: <ready | not ready: n blocking>
 ```
 
 Blocking means an unmet criterion, a regression, a bug, a security problem, test gaming, a
-broken repo rule, or a failing check, and it needs concrete evidence; without evidence, call it
-should. Say `ready` only if you read the whole diff and nothing blocking remains. Don't invent
+broken repo rule, exposure, or a failing check, and it needs concrete evidence; without
+evidence, call it should. Say `ready` only if you read the whole diff and nothing blocking
+remains. Don't invent
 findings to look thorough.
