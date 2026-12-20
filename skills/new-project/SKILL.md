@@ -32,11 +32,22 @@ Then send one message:
   Linux, app later on a Mac).
 - **Pushback, if earned:** a simpler, cheaper, or sturdier way to the same goal, or parts worth
   cutting from the first version. If their idea is right, say so.
+- **Commonly expected, not planned:** things projects like this usually have that the idea
+  doesn't mention, such as backups for stored data, export of the user's data, sign-in for
+  anything reachable from the internet, or recovering from a failed sync. One line each: what it
+  would add and roughly what it would cost. List only what a reasonable user could expect to be
+  included or would be surprised to find missing; skip what the plan already covers or any build
+  includes anyway, and the far-fetched. Usually 0–3, counting any that become questions; write
+  "none" rather than pad. Never build one unasked: one the user picks becomes a feature in
+  `docs/PLAN.md`, the rest go under its **Not doing**. If one would change the stack or
+  architecture or is costly to add later, make it one of the questions and leave it out of this
+  list. Show the list in the first message; in later rounds, only items still open.
 - **Questions:** at most 8, only ones that change what you'd build. Cover, unless already clear: stack and versions; where it runs (local, a home server, a cloud,
   a phone); data it stores and how sensitive that is; outside services; packages to pre-approve
   beyond the stack's basics; a 7-day dependency cooldown (recommend yes where the package
   manager supports it); owner-only steps (accounts, keys, signing, consoles); what's deliberately
-  out of scope; turning off AI attribution in commits (recommend yes).
+  out of scope (ask it with the list above, not as an extra question); turning off AI
+  attribution in commits (recommend yes).
 
 Repeat until nothing important is open; usually two rounds.
 
