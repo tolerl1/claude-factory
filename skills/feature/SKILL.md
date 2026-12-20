@@ -88,9 +88,19 @@ Then send one message:
 - **Feasibility:** blockers, plainly (API limits, access, cost, conflicts with earlier decisions).
 - **Pushback, if earned:** a simpler or sturdier way, or parts not worth it. If their approach
   is right, say so.
-- **Questions:** at most 5, only ones on the "Stop and ask" list or that turn on the user's own
-  preference. If you'd recommend an option and it's easy to change later, decide it and list it
-  under "Decisions I made" instead of asking.
+- **Commonly expected, not planned:** things software like this usually has in this area that
+  the request and earlier decisions don't cover, such as undo for a delete, virtualization for an
+  endless list, retries for a network call, or rate limits for a public endpoint. One line each:
+  what it would add and roughly what it would cost. List only what a reasonable user could expect
+  to be included or would be surprised to find missing; skip what the plan already covers or any
+  build includes anyway, and the far-fetched. Usually 0–3, counting any that become questions;
+  write "none" rather than pad. Never build one unasked: one the user picks becomes an acceptance
+  criterion, the rest go under the doc's **Out of scope**. If one would change this feature's
+  design or is costly to add later, make it one of the questions and leave it out of this list.
+  Show the list in the first message; in later rounds, only items still open.
+- **Questions:** at most 5, only ones on the "Stop and ask" list, that turn on the user's own
+  preference, or that come from the list above. If you'd recommend an option and it's easy to
+  change later, decide it and list it under "Decisions I made" instead of asking.
 
 **Check each answer before using it.** If an answer doesn't clearly pick an option (only a note,
 two options that conflict, or text that doesn't address the question), confirm your reading in
@@ -195,7 +205,7 @@ Status: building | in review | done
 <3–6 sentences: how it works, and the alternative considered and why it lost.>
 
 ## Out of scope
-- <deliberately not done now>
+- <deliberately not done now, including commonly expected items the user didn't pick>
 
 ## Decisions
 - D-0XX <title>: <answer> (user) / (agent's call)
