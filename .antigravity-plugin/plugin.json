@@ -1,0 +1,15 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "factory",
+  "displayName": "Factory",
+  "version": "1.3.0",
+  "description": "Lightweight feature loop: shape the feature, one approval, then build, review and fix until the PR is ready.",
+  "suggestedPrompts": [
+    "Let's start a new feature",
+    "Start a new project from my idea",
+    "Set up this repo's agent rules"
+  ],
+  "author": { "name": "tolerl1" },
+  "repository": "https://github.com/tolerl1/claude-factory",
+  "license": "MIT"
+}

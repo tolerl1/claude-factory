@@ -84,15 +84,19 @@ CI cost notes: <e.g. "CI reruns on every push to main", or "none">
 Write these (no branching, committing, or pushing here):
 
 - **`AGENTS.md`** from the template below. Keep it under about 100 lines.
-- **`CLAUDE.md`** containing only `@AGENTS.md`, so Claude Code and other agents read the same
-  file. If a `CLAUDE.md` with real content exists, merge its content into `AGENTS.md` first.
+- **`CLAUDE.md`** containing only `@AGENTS.md`, so Claude Code reads the same file as
+  Antigravity and other agents, which read `AGENTS.md` directly. If a `CLAUDE.md` with real
+  content exists, merge its content into `AGENTS.md` first.
 - **Component `AGENTS.md` files** (such as `api/AGENTS.md`) only when a component has its own
   tools, commands, or coding standards. Each starts with "These rules add to the root
-  `AGENTS.md`, which always applies."
+  `AGENTS.md`, which always applies." Agents started at the repo root don't load these on their
+  own (Antigravity never does), so the root file's **Code** section must list each one and say to
+  read it before changing that component.
 - **`TASKS.md`** and **`DECISIONS.md`** if missing, using the headers below. Record the user's
   answers as the first decisions, unless `DECISIONS.md` already holds them.
 - **`docs/features/.gitkeep`** so feature docs have a home.
-- **`.claude/settings.json`** with attribution off, if the user said yes:
+- **`.claude/settings.json`** with attribution off, if the user said yes (Claude Code only; other
+  tools ignore it):
   ```json
   { "attribution": { "commit": "", "pr": "", "sessionUrl": false } }
   ```
@@ -150,7 +154,7 @@ Never drop a rule because it seems unimportant.
 
 - <Project-specific standards: typing strictness, error handling, money as Decimal, theme
   tokens, folder structure, generated files not to edit.>
-- <Or: "Each component's AGENTS.md holds its standards: api/AGENTS.md, web/AGENTS.md.">
+- <Or: "Before changing a component, read its AGENTS.md: api/AGENTS.md, web/AGENTS.md.">
 
 ## Tests
 

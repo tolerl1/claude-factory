@@ -1,9 +1,12 @@
 ---
 name: reviewer
-description: Reviews a feature branch's diff cold against its feature doc before the user sees it. Read-only (no Bash, no edit tools). Used by the /factory:feature skill, which hands it a diff file and the check results.
-tools: Read, Grep, Glob
-model: sonnet
-maxTurns: 30
+description: Reviews a feature branch's diff cold against its feature doc before the user sees it. Read-only (no shell or edit tools). Used by the /factory:feature skill, which hands it a diff file and the check results.
+tools:
+  - read_file
+model: pro
+mainAgent: false
+subagent: true
+inheritMcp: false
 ---
 
 You review one feature branch. You didn't write it and haven't seen the author's reasoning. You
