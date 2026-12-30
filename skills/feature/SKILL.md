@@ -13,14 +13,26 @@ to request a review or a fix.
 
 The repo's `AGENTS.md` / `CLAUDE.md` win wherever they're stricter or more specific.
 
+**Claude Code or Google Antigravity:** this skill runs in both. Where it names a
+`/factory:<skill>` command, a `factory:<skill>` skill, or a `factory:<agent>` subagent, use the
+one with that name in your own list, with or without the `factory:` prefix. If a reviewer
+subagent isn't available or fails to start, stop and say so; never review your own work in its
+place. In Antigravity:
+- Launch reviewers with `invoke_subagent`, with `TypeName` set to the agent's name and
+  `Workspace` set to `inherit`: a separate worktree wouldn't have the uncommitted draft or diff
+  file. They run in the background, so "wait for its report" means don't edit, commit, or delete
+  anything until the report message arrives.
+- Reviewers there can read files but not search. Also give them the output of `git ls-files`, and
+  each search you relied on with its command and raw output.
+
 ## Rules
 
 **Git**
 - Never commit or push to `main`. One feature = one branch = one squash-merged PR.
 - Branch name = the feature's slug: short, lowercase, hyphenated (`csv-export`). Never random,
   generated, or vague names. Follow the repo's pattern if it has one.
-- Cloud sessions may start on an auto-named `claude/...` branch: never build on or push it. If a
-  push of the proper name is refused, show the user the exact error; don't use another name.
+- Cloud sessions may start on an auto-named branch (such as `claude/...`): never build
+  on or push it. If a push of the proper name is refused, show the user the exact error; don't use another name.
 - Conventional commits for every commit and the PR title: `type(scope): summary`, such as
   `feat(api): add CSV export`. Types: feat, fix, docs, test, refactor, chore, ci, perf, build.
   Scope = the component; omit it if the repo has none. Imperative, lowercase, no period.
@@ -244,7 +256,8 @@ Status: building | in review | done
 - **Only claim what you checked.** "Tests pass" only if you ran them this session.
 - **Plain words, short sentences,** exact file names, no filler.
 - **Write for the owner, not an expert.** What the user knows well and less well is personal, so
-  it lives in their own instructions (`~/.claude/CLAUDE.md`), never in a repo. Never ask about it
+  it lives in their own instructions (`~/.claude/CLAUDE.md` in Claude Code, `~/.gemini/AGENTS.md`
+  or `~/.gemini/GEMINI.md` in Antigravity), never in a repo. Never ask about it
   and never write it into a repo. If you have nothing on it, assume they aren't an expert in the
   feature's area. Where they know less, explain each technical term in a few plain words the
   first time, and say what a choice changes for them in practice (what they'll see, what breaks
@@ -252,9 +265,10 @@ Status: building | in review | done
 - **Questions:** ask them all at once, each with exactly one recommendation. Give the
   recommendation's reason and its evidence (what you found and where), so the user can accept it
   without having to judge the details themselves.
-  - If the `AskUserQuestion` tool is available, use it: put the recommended option first with
-    "(Recommended)" in its label, and the consequence in each option's description. It takes up
-    to 4 questions per call; use a second call for more.
+  - If the `AskUserQuestion` (Claude Code) or `ask_question` (Antigravity) tool is available, use
+    it: put the recommended option first with "(Recommended)" in its label, and the consequence in each option's description, or in the
+    option's text if it has none. `AskUserQuestion` takes up to 4 questions per call; use a second
+    call for more.
   - Otherwise, write them as plain Markdown, **never inside a code block**:
 
     **1. Question in one sentence?**
